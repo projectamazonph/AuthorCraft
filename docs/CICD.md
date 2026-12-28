@@ -1,6 +1,6 @@
 # CI/CD
 
-Continuous integration and delivery for AuthorCraft. The CI workflows and local scripts exist in the repository. They have not yet run on GitHub Actions; the first push to `main` is their first real run. Release builds are planned for v1.0.
+Continuous integration and delivery for AuthorCraft. The CI workflows and local scripts exist in the repository. The first hosted run (2026-12-28) passed the Rust, voice, and secret scan jobs and failed the web job on a pnpm version conflict, which was fixed the same day. Release builds are planned for v1.0.
 
 Related: [TESTING.md](TESTING.md), [BUILD_SPEC.md](BUILD_SPEC.md), [SECURITY.md](SECURITY.md), [CODE_REVIEW.md](CODE_REVIEW.md).
 
@@ -36,9 +36,9 @@ Purpose: prove the frontend installs reproducibly, follows token, style, and voi
 
 | Step | Command |
 | --- | --- |
-| Checkout | `actions/checkout@v4` |
-| Setup pnpm | `pnpm/action-setup@v4` with version 12 |
-| Setup Node | `actions/setup-node@v4`, Node 22, `cache: pnpm` |
+| Checkout | `actions/checkout@v7` |
+| Setup pnpm | `pnpm/action-setup@v6`, which reads the `packageManager` field from `package.json` |
+| Setup Node | `actions/setup-node@v7`, Node 22, `cache: pnpm` |
 | Install | `pnpm install --frozen-lockfile` |
 | Token drift check | `pnpm tokens:build && git diff --exit-code -- src/styles/tokens.css` |
 | Typecheck | `pnpm typecheck` |
@@ -48,14 +48,16 @@ Purpose: prove the frontend installs reproducibly, follows token, style, and voi
 | Tests with coverage | `pnpm test:coverage` |
 | Build | `pnpm build` |
 | Install Playwright Chromium | `pnpm exec playwright install --with-deps chromium` |
-| End-to-end smoke test | `pnpm test:e2e` |
-| Upload report on failure | `actions/upload-artifact@v4` for `playwright-report/` |
+| End-to-end smoke test | `pnpm exec playwright test`, which reuses the `dist/` output from the build step |
+| Upload report on failure | `actions/upload-artifact@v7` for `playwright-report/` |
 
 Notes:
 
 - The web job does not need a Rust toolchain because Tauri is not invoked; Vite builds the frontend only.
 - `pnpm check` is the local equivalent of the first steps. CI runs them separately so failures are attributed clearly.
-- `package.json` pins `packageManager` to `pnpm@12.6.0` and requires Node 22 or newer.
+- `package.json` pins `packageManager` to `pnpm@12.6.0` and requires Node 22 or newer. Do not also set a `version` input on `pnpm/action-setup`; the action fails when both are present.
+- The web job sets `timeout-minutes: 25`, so a stuck browser or preview server cannot hold a runner.
+- Playwright starts its own `vite preview` process on port 4173. The command is a single node process with no shell chain, so Playwright can stop it when the run ends.
 
 ### Job 2: `rust` (name: Rust quality gate)
 
@@ -63,7 +65,7 @@ Purpose: verify the Tauri shell compiles cleanly with no warnings and its unit t
 
 | Step | Command or action |
 | --- | --- |
-| Checkout | `actions/checkout@v4` |
+| Checkout | `actions/checkout@v7` |
 | System dependencies | `apt-get install` WebKitGTK 4.1, appindicator, librsvg2, patchelf, libxdo, OpenSSL, and libsoup 3 development packages |
 | Toolchain | `dtolnay/rust-toolchain@stable` with `rustfmt` and `clippy` |
 | Cache | `Swatinem/rust-cache@v2` with `workspaces: src-tauri -> target` |
@@ -83,8 +85,8 @@ Purpose: keep documentation, source copy, and UI strings free of banned phrases 
 
 | Step | Command |
 | --- | --- |
-| Checkout | `actions/checkout@v4` |
-| Setup Node | `actions/setup-node@v4`, Node 22 |
+| Checkout | `actions/checkout@v7` |
+| Setup Node | `actions/setup-node@v7`, Node 22 |
 | Voice check | `node scripts/check-voice.mjs` |
 
 The script uses only Node built-ins. It loads phrases from `tools/eslint-plugin-no-ai-slop/banned-phrases.json` and scans `src/` TypeScript, TSX, CSS, and HTML files, `docs/**/*.md`, and the root Markdown guides. `VOICE_GUIDE.md` is excluded because it quotes forbidden examples. `scripts/check-voice.mjs` checks for U+2014 only; it does not scan for emoji.
@@ -93,8 +95,8 @@ The script uses only Node built-ins. It loads phrases from `tools/eslint-plugin-
 
 | Step | Command or action |
 | --- | --- |
-| Checkout full history | `actions/checkout@v4` with `fetch-depth: 0` |
-| Secret scan | `gitleaks/gitleaks-action@v2` with `GITHUB_TOKEN` |
+| Checkout full history | `actions/checkout@v7` with `fetch-depth: 0` |
+| Secret scan | `gitleaks/gitleaks-action@v3` with `GITHUB_TOKEN` |
 
 Triggers: push to `main`, pull requests, weekly schedule on Monday at 03:00 UTC, and manual dispatch. A custom rule flags common AI provider key prefixes. The allowlist covers lockfiles only. Keep any allowlist narrow and justified; do not allowlist broad paths such as `docs/`.
 
@@ -102,7 +104,7 @@ Triggers: push to `main`, pull requests, weekly schedule on Monday at 03:00 UTC,
 
 | Automation | File | Purpose | Status |
 | --- | --- | --- | --- |
-| Secret scanning | `.gitleaks.toml` and `.github/workflows/security.yml` | Block committed API keys and tokens | Committed, first run on push |
+| Secret scanning | `.gitleaks.toml` and `.github/workflows/security.yml` | Block committed API keys and tokens | Running |
 | Dependency updates | `.github/dependabot.yml` for npm, cargo in `/src-tauri`, and GitHub Actions | Weekly grouped update pull requests | Committed |
 | Ownership | `.github/CODEOWNERS` | Route review requests to the maintainer | Committed |
 | Branch protection | Repository settings | Require `web`, `rust`, and `voice` checks and one review before merge | Planned (manual setting) |
@@ -120,7 +122,7 @@ Triggers: push to `main`, pull requests, weekly schedule on Monday at 03:00 UTC,
 | Unit and component tests | `pnpm test` | web (via `test:coverage`) |
 | Coverage thresholds | `pnpm test:coverage` | web |
 | Production web build | `pnpm build` | web |
-| E2E smoke | `pnpm test:e2e` | web |
+| E2E smoke | `pnpm test:e2e` (builds first) | web |
 | Rust formatting | `cargo fmt --check` in `src-tauri` | rust |
 | Rust lints | `cargo clippy -- -D warnings` in `src-tauri` | rust |
 | Rust tests | `cargo test` in `src-tauri` | rust |
@@ -153,6 +155,9 @@ Until v1.0 there is no release workflow; builds are local using [BUILD_SPEC.md](
 | Clippy `-D warnings` | New lint in Rust code | Fix the warning; do not add blanket allows |
 | Voice job failure | Em dash or banned phrase in docs or source | Rewrite with commas, colons, or plain wording |
 | Playwright failure in CI | Browser not installed or preview server port busy | Confirm the Chromium install step ran and port 4173 is free |
+| Playwright strict mode violation | A locator matches more than one element | Narrow the locator with `exact: true`, a role, or a scoped locator |
+| End-to-end step does not finish | Preview server process outliving the run | The job stops at `timeout-minutes: 25`; keep the server command a single node process |
+| `pnpm/action-setup` fails with "Multiple versions of pnpm specified" | A `version` input is set while `package.json` has `packageManager` | Remove the `version` input and let the action read `packageManager` |
 | Git line endings on Windows | CRLF conversion affecting format or diff checks | `.gitattributes` sets `text=auto eol=lf`; keep Prettier output |
 
 ## Related documents

@@ -29,6 +29,6 @@ test('creates a book, writes a chapter, and exports Markdown', async ({ page }) 
   await expect(dialog.getByText('Markdown file: the-quiet-launch.md')).toBeVisible();
   await expect(dialog.locator('pre')).toContainText('# The Quiet Launch');
   await expect(dialog.locator('pre')).toContainText('## Opening');
-  await dialog.getByRole('button', { name: 'Close' }).click();
+  await dialog.getByRole('button', { name: 'Close', exact: true }).click();
   await expect(dialog).toBeHidden();
 });
