@@ -38,6 +38,24 @@ Dated record of build, verification, and documentation milestones for AuthorCraf
 - Link to [ERROR_LOG.md](ERROR_LOG.md) entries when a build session resolved a defect.
 - Keep user-facing release history in the changelog; keep engineering verification here.
 
+## 2026-12-28: Dependency update triage and hosted CI result
+
+- Version: 0.1.0
+- Scope: ci, config, docs
+- Environment: Windows, Node 22.23.2, pnpm 12.6.0
+
+**Summary:** Recorded the hosted result for commit `49ea176`: run `52363342086` passed in the web, rust, and voice jobs, including the end-to-end smoke test. Dependabot then opened five npm pull requests whose web job failed at `pnpm/action-setup@v4` with the duplicate pnpm version message, because each branch still carried the workflow from before commit `9d78c7e`. Updating every branch onto `main` made all five pass. Three were merged: globals 17.15.1 (#21), @fontsource/jetbrains-mono 6.0.0 (#22), and eslint-plugin-jsdoc 65.10.1 (#24). The remaining two (#20, #23) conflicted with the lockfile after those merges, so the same bumps were applied on `main` and the pull requests were closed. See [ERROR_LOG.md](ERROR_LOG.md) (ERR-012).
+
+**Verification:**
+
+- Hosted run `52363342086` for `49ea176`: web quality gate 1m14s, rust quality gate 1m0s, voice check passed.
+- Hosted runs `52384817915`, `52384826754`, `52384830942`, `52384838208`, and `52384844927` on the five updated branches: all passed.
+- `pnpm install` and `pnpm check` on `main` after the last two bumps: passed (63 tests in 8 files, Vite build 255.51 kB JS and 47.43 kB CSS).
+
+**Artifacts:** `package.json`, `pnpm-lock.yaml`, `docs/BUILD_LOG.md`, `docs/ERROR_LOG.md`.
+
+**Follow-ups:** None open. Dependabot proposes the next weekly batch on its own.
+
 ## 2026-12-28: E2E smoke fix and CI hardening
 
 - Version: 0.1.0

@@ -44,6 +44,7 @@ Add an entry when a defect, regression, or tooling failure is fixed and the caus
 | ERR-009 | tooling | Component tests leaked rendered DOM between cases | Run Testing Library cleanup after each test |
 | ERR-010 | ci | Web job failed at pnpm setup with "Multiple versions of pnpm specified" | Removed the `version` input so the action reads `packageManager` |
 | ERR-011 | ci | E2E smoke test failed on an ambiguous Close button and the CI step never finished | Scoped the locator with `exact: true`, and bounded the Playwright server and timeouts |
+| ERR-012 | ci | Dependabot branches failed at pnpm setup, then two conflicted after merges | Updated each branch onto main, merged three, applied the last two bumps on main and closed their pull requests |
 
 ## Resolved entries
 
@@ -233,6 +234,23 @@ Add an entry when a defect, regression, or tooling failure is fixed and the caus
 **Verification:** `CI=true pnpm exec playwright test` passes locally (1 test), the process exits cleanly, and port 4173 is free afterwards.
 
 **Prevention:** Scope dialog locators with `exact: true`. Keep bounded timeouts in `playwright.config.ts` and a job timeout in the workflow.
+
+### ERR-012: Dependabot branches failed at pnpm setup and later conflicted
+
+- Date: 2026-12-28
+- Status: Resolved
+- Area: ci
+- Version: 0.1.0
+
+**Symptom:** The web quality gate failed on all five npm pull requests that Dependabot opened after the bootstrap. The failing step was `Run pnpm/action-setup@v4` with the same "Multiple versions of pnpm specified" message as ERR-010. After three pull requests merged, the remaining two reported "Pull Request has merge conflicts".
+
+**Root cause:** Each Dependabot branch was created before commit `9d78c7e`, so it still contained the workflow with the `version` input and the older action versions. The later conflicts came from `pnpm-lock.yaml` and `package.json` moving on `main` while those branches held the older dependency set.
+
+**Resolution:** `gh pr update-branch` merged `main` into each branch, which brought the fixed workflow, and all five branches passed. Merged #21, #22, and #24. Applied the two remaining bumps on `main` (`eslint-plugin-react-refresh` 0.5.8 and `@fontsource/space-grotesk` 6.0.0) and closed #20 and #23 with a note.
+
+**Verification:** Hosted runs `52384817915`, `52384826754`, `52384830942`, `52384838208`, and `52384844927` passed on the updated branches. `pnpm check` passed on `main` after the last two bumps.
+
+**Prevention:** When a workflow fix lands on `main`, update open pull request branches before judging their failures. Close a dependency pull request when the same version lands on `main`.
 
 ## Known limitations (tracked, not defects)
 
