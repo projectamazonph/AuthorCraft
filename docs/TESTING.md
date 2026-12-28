@@ -22,7 +22,7 @@ How AuthorCraft is tested, what the current suite covers, and where the gaps are
 
 Vitest includes `tests/unit/**/*.test.ts` and `tests/component/**/*.test.tsx`. It excludes `tests/e2e`. Coverage is collected from `src/domain`, `src/ports`, `src/usecases`, and `src/infra`, excluding `.d.ts` files, with thresholds of 85 percent lines, 85 percent functions, 80 percent branches, and 85 percent statements.
 
-Playwright builds and previews the app on port 4173 (`pnpm build && pnpm preview --port 4173 --strictPort`), runs fully parallel, retries twice under `CI`, and records a trace on first retry.
+Playwright serves the production build on port 4173 with `node node_modules/vite/bin/vite.js preview --port 4173 --strictPort`, runs fully parallel, retries twice under `CI`, and records a trace on first retry. Each test is capped at 30 seconds and the whole run at 10 minutes. `pnpm test:e2e` builds first, then runs Playwright; CI builds in its own step and runs `pnpm exec playwright test`.
 
 ## Running tests
 
@@ -30,7 +30,7 @@ Playwright builds and previews the app on port 4173 (`pnpm build && pnpm preview
 pnpm test              # Vitest run: unit and component tests
 pnpm test:watch        # Vitest watch mode
 pnpm test:coverage     # Vitest with V8 coverage thresholds
-pnpm test:e2e          # Playwright smoke test against the production build
+pnpm test:e2e          # Build, then Playwright smoke test against the production build
 pnpm check             # typecheck, lint, lint:css, format:check, test, build
 
 cd src-tauri
