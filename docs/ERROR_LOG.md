@@ -42,6 +42,8 @@ Add an entry when a defect, regression, or tooling failure is fixed and the caus
 | ERR-007 | infra | Blank provider completions were accepted silently | Raise a readable error for empty content |
 | ERR-008 | ui | Blocked clipboard or download left the author without guidance | Catch failures and show recovery notices |
 | ERR-009 | tooling | Component tests leaked rendered DOM between cases | Run Testing Library cleanup after each test |
+| ERR-010 | ci | Web job failed at pnpm setup with "Multiple versions of pnpm specified" | Removed the `version` input so the action reads `packageManager` |
+| ERR-011 | ci | E2E smoke test failed on an ambiguous Close button and the CI step never finished | Scoped the locator with `exact: true`, and bounded the Playwright server and timeouts |
 
 ## Resolved entries
 
@@ -197,6 +199,40 @@ Add an entry when a defect, regression, or tooling failure is fixed and the caus
 **Verification:** Component suite runs with isolated tests under `pnpm test`.
 
 **Prevention:** Keep global test cleanup in `tests/setup.ts`; avoid enabling Vitest globals without rechecking cleanup behavior.
+
+### ERR-010: CI failed at pnpm setup with a duplicate version
+
+- Date: 2026-12-28
+- Status: Resolved
+- Area: ci
+- Version: 0.1.0
+
+**Symptom:** The first hosted CI run failed in the web job at `pnpm/action-setup` with "Multiple versions of pnpm specified". The Rust, voice, and secret scan jobs passed.
+
+**Root cause:** `.github/workflows/ci.yml` set a `version` input on `pnpm/action-setup` while `package.json` also pins `packageManager` to `pnpm@12.6.0`.
+
+**Resolution:** Removed the `version` input so the action reads `packageManager`, and bumped `actions/checkout`, `actions/setup-node`, `actions/upload-artifact`, and `pnpm/action-setup` to current majors.
+
+**Verification:** The Security workflow passed on the fix commit, and the web job then ran every step through the build and unit tests.
+
+**Prevention:** Pin pnpm in `package.json` only. The triage table in [CICD.md](CICD.md) lists this failure.
+
+### ERR-011: E2E smoke test failed on an ambiguous button and stalled in CI
+
+- Date: 2026-12-28
+- Status: Resolved
+- Area: ci
+- Version: 0.1.0
+
+**Symptom:** `tests/e2e/smoke.spec.ts` failed with a Playwright strict mode violation: `getByRole('button', { name: 'Close' })` inside the export dialog matched both "Close export" and "Close". On the hosted runner the same step then stayed in progress for more than 15 minutes and had to be cancelled.
+
+**Root cause:** Two causes. The dialog has an icon button labeled "Close export" and a text button labeled "Close", and the locator was not exact. The Playwright web server command chained `pnpm build && pnpm preview` through a shell, which leaves a process tree for Playwright to stop.
+
+**Resolution:** The locator is now `getByRole('button', { name: 'Close', exact: true })`. `playwright.config.ts` starts a single node process (`node node_modules/vite/bin/vite.js preview --port 4173 --strictPort`) and sets `timeout: 30_000`, `globalTimeout: 10 * 60_000`, and `expect.timeout: 10_000`. `pnpm test:e2e` builds before running Playwright, CI runs `pnpm exec playwright test` after its own build step, and the web job sets `timeout-minutes: 25`.
+
+**Verification:** `CI=true pnpm exec playwright test` passes locally (1 test), the process exits cleanly, and port 4173 is free afterwards.
+
+**Prevention:** Scope dialog locators with `exact: true`. Keep bounded timeouts in `playwright.config.ts` and a job timeout in the workflow.
 
 ## Known limitations (tracked, not defects)
 
