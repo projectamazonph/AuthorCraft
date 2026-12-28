@@ -33,7 +33,7 @@
   },
   "dependencies": {
     "@fontsource/jetbrains-mono": "^5.2.5",
-    "@fontsource/space-grotesk": "^5.2.5",
+    "@fontsource/space-grotesk": "^6.0.0",
     "@phosphor-icons/react": "^2.1.10",
     "@tauri-apps/api": "^2",
     "@tauri-apps/plugin-opener": "^2",
