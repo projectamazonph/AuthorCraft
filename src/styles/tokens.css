@@ -1,0 +1,64 @@
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+
+:root {
+  --color-accent-base: #FF6B35;
+  --color-accent-hover: #E55A28;
+  --color-accent-subtle: #FFE4D9;
+  --color-border-strong: #1A1A1A;
+  --color-border-subtle: #E5E0D7;
+  --color-status-danger: #B91C1C;
+  --color-status-info: #1E5A8A;
+  --color-status-success: #2E7D4F;
+  --color-status-warning: #B45309;
+  --color-surface-base: #FAF7F2;
+  --color-surface-raised: #FFFFFF;
+  --color-surface-sunken: #F0EBE3;
+  --color-text-inverse: #FFFFFF;
+  --color-text-muted: #8A8A8A;
+  --color-text-primary: #1A1A1A;
+  --color-text-secondary: #5C5C5C;
+  --font-family-body: "Space Grotesk", system-ui, sans-serif;
+  --font-family-display: "Space Grotesk", system-ui, sans-serif;
+  --font-family-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-line-height-normal: 1.5;
+  --font-line-height-relaxed: 1.7;
+  --font-line-height-tight: 1.2;
+  --font-size-2xl: 32px;
+  --font-size-3xl: 48px;
+  --font-size-4xl: 64px;
+  --font-size-base: 16px;
+  --font-size-lg: 18px;
+  --font-size-sm: 14px;
+  --font-size-xl: 24px;
+  --font-size-xs: 12px;
+  --font-weight-bold: 700;
+  --font-weight-medium: 500;
+  --font-weight-regular: 400;
+  --motion-duration-base: 200ms;
+  --motion-duration-fast: 120ms;
+  --motion-duration-slow: 320ms;
+  --motion-easing-emphasized: cubic-bezier(0.3, 0, 0, 1);
+  --motion-easing-exit: cubic-bezier(0.4, 0, 1, 1);
+  --motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --radius-full: 9999px;
+  --radius-lg: 12px;
+  --radius-md: 8px;
+  --radius-none: 0px;
+  --radius-sm: 4px;
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --space-0: 0px;
+  --space-1: 4px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-2: 8px;
+  --space-24: 96px;
+  --space-3: 12px;
+  --space-32: 128px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+}

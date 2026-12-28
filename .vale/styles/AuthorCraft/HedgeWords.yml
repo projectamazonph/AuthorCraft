@@ -1,0 +1,15 @@
+extends: existence
+message: "Hedge word: '%s'. State the fact or delete it."
+level: suggestion
+ignorecase: true
+tokens:
+  - really
+  - very
+  - quite
+  - simply
+  - basically
+  - actually
+  - arguably
+  - perhaps
+  - maybe
+  - somewhat

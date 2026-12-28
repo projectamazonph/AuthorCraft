@@ -1,0 +1,17 @@
+title = "AuthorCraft gitleaks config"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "authorcraft-provider-key"
+description = "AI provider API key"
+regex = '''(?i)(sk-(proj-)?[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{30,}|gsk_[A-Za-z0-9]{20,})'''
+tags = ["key", "ai-provider"]
+
+[allowlist]
+description = "Lockfiles only. Keep this narrow."
+paths = [
+  '''pnpm-lock.yaml''',
+  '''src-tauri/Cargo.lock''',
+]

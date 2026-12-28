@@ -1,0 +1,43 @@
+name: User story
+description: Capture a user story with acceptance criteria
+title: 'feat: As an author, I want '
+labels: ['user-story']
+body:
+  - type: textarea
+    id: story
+    attributes:
+      label: Story
+      description: As a [role], I want [capability], so that [outcome].
+      placeholder: As an author, I want to reorder chapters in the outline, so that the book flows in reading order.
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Acceptance criteria
+      description: Use Given/When/Then. Each criterion should be testable.
+      placeholder: |
+        Given a book with three chapters
+        When I move chapter three above chapter two
+        Then the outline shows the new order and the order persists after reload
+    validations:
+      required: true
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Out of scope
+      description: State what this story does not cover.
+    validations:
+      required: false
+  - type: dropdown
+    id: milestone
+    attributes:
+      label: Milestone
+      options:
+        - v0.1 Writing workspace
+        - v0.2 AI assistant
+        - v0.3 Publishing export
+        - v0.4 Book bible
+        - v1.0 Release
+    validations:
+      required: true

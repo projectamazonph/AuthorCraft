@@ -1,0 +1,11 @@
+dist
+coverage
+node_modules
+pnpm-lock.yaml
+playwright-report
+test-results
+src-tauri/target
+src-tauri/gen
+src/styles/tokens.css
+.vale
+*.md

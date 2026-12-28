@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary
+*.icns binary
+*.woff binary
+*.woff2 binary
+pnpm-lock.yaml linguist-generated=true
+src/styles/tokens.css linguist-generated=true

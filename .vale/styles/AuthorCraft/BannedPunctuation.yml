@@ -1,0 +1,8 @@
+extends: existence
+message: "Banned punctuation: '%s'. Use a comma, colon, or parentheses instead."
+level: error
+nonword: true
+tokens:
+  - '\u2014'
+  - '\u2013'
+  - '\.\.\.'

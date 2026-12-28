@@ -1,0 +1,29 @@
+[
+  {
+    "phrase": "in today's fast-paced world",
+    "alternative": "State the reader's actual situation."
+  },
+  { "phrase": "delve into", "alternative": "Use \"explore\" or name the action." },
+  { "phrase": "unlock the power", "alternative": "Say what the feature does." },
+  { "phrase": "game-changer", "alternative": "Describe the concrete benefit." },
+  { "phrase": "revolutionize", "alternative": "Use \"change\" or \"replace\"." },
+  { "phrase": "unleash", "alternative": "Use \"use\", \"start\", or \"run\"." },
+  { "phrase": "take it to the next level", "alternative": "Name the next concrete step." },
+  { "phrase": "in conclusion", "alternative": "Delete it and end on the point." },
+  { "phrase": "it's important to note", "alternative": "Delete the hedge and state the fact." },
+  { "phrase": "it is important to note", "alternative": "Delete the hedge and state the fact." },
+  { "phrase": "tapestry", "alternative": "Name the specific mix." },
+  { "phrase": "navigate the landscape", "alternative": "Say what the reader has to do." },
+  { "phrase": "ever-evolving", "alternative": "Describe what actually changes." },
+  { "phrase": "cutting-edge", "alternative": "State the capability or date." },
+  { "phrase": "state-of-the-art", "alternative": "State the capability or date." },
+  { "phrase": "embark on a journey", "alternative": "Use \"start\" or \"begin\"." },
+  { "phrase": "look no further", "alternative": "Delete it and show the product." },
+  { "phrase": "the possibilities are endless", "alternative": "List the real options." },
+  { "phrase": "let's dive in", "alternative": "Delete it and start the section." },
+  { "phrase": "at the end of the day", "alternative": "Use \"ultimately\" or delete." },
+  { "phrase": "seamlessly", "alternative": "Describe what the user does not have to do." },
+  { "phrase": "elevate your", "alternative": "Say what improves and by how much." },
+  { "phrase": "supercharge", "alternative": "Say what gets faster or easier." },
+  { "phrase": "harness the power", "alternative": "Say what the user runs and why." }
+]
