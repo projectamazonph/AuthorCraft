@@ -38,6 +38,22 @@ Dated record of build, verification, and documentation milestones for AuthorCraf
 - Link to [ERROR_LOG.md](ERROR_LOG.md) entries when a build session resolved a defect.
 - Keep user-facing release history in the changelog; keep engineering verification here.
 
+## 2026-12-28: E2E smoke fix and CI hardening
+
+- Version: 0.1.0
+- Scope: ci, code, docs
+- Environment: Windows, Node 22.23.2, pnpm 12.6.0, Playwright Chromium 161
+
+**Summary:** Ran the Playwright smoke test locally for the first time and fixed what it found. The export dialog locator matched two buttons, so the test now uses `exact: true`. The hosted web job had stalled in the e2e step for more than 15 minutes, so `playwright.config.ts` now starts a single node preview process and sets per-test, global, and expect timeouts. `pnpm test:e2e` builds before running Playwright, the workflow runs `pnpm exec playwright test` after its own build step, and the web job sets `timeout-minutes: 25`. Updated [TESTING.md](TESTING.md), [CICD.md](CICD.md), [BUILD_SPEC.md](BUILD_SPEC.md), and [ERROR_LOG.md](ERROR_LOG.md) (ERR-010, ERR-011).
+
+**Verification:**
+
+- `CI=true pnpm exec playwright test`: 1 test passed. The run exited cleanly and port 4173 was free afterwards.
+- `pnpm check`: passed after the changes.
+- `node scripts/check-voice.mjs`: passed.
+
+**Follow-ups:** Record the hosted CI result for this commit in a later entry.
+
 ## 2026-12-28: Bootstrap completion (config, CI, standards, Rust fix)
 
 - Version: 0.1.0
@@ -57,7 +73,7 @@ Dated record of build, verification, and documentation milestones for AuthorCraf
 - `cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings`: passed.
 - `cargo test --manifest-path src-tauri/Cargo.toml`: 1 test passed (`app_info_reports_product_name_and_version`).
 - Playwright e2e was not run locally; CI installs Chromium and runs it.
-- GitHub Actions workflows were committed but not yet observed running on GitHub at the time of this entry.
+- GitHub Actions first hosted run (2026-12-28): Rust, voice, and secret scan jobs passed. The web job failed because `pnpm/action-setup` had both a `version` input and the `packageManager` field; the input was removed and actions were bumped to current majors in the same day.
 
 **Follow-ups:** See [SESSION-HANDOVER.md](../SESSION-HANDOVER.md). Backlog issues #1 to #14 are open with milestones v0.1 through v1.0.
 
