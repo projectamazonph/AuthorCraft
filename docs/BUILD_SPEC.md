@@ -55,7 +55,7 @@ pnpm tauri build                 # production desktop bundles
 | `pnpm test` | `vitest run` | Unit and component tests |
 | `pnpm test:watch` | `vitest` | Watch mode |
 | `pnpm test:coverage` | `vitest run --coverage` | Tests with V8 coverage thresholds |
-| `pnpm test:e2e` | `playwright test` | Playwright smoke test against the production web build |
+| `pnpm test:e2e` | `pnpm build && playwright test` | Builds, then runs the Playwright smoke test against `dist/` |
 | `pnpm check` | typecheck, lint, lint:css, format:check, test, build | Full local frontend gate |
 
 Rust checks run inside `src-tauri/`:
