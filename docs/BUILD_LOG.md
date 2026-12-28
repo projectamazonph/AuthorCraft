@@ -57,7 +57,7 @@ Dated record of build, verification, and documentation milestones for AuthorCraf
 - `cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings`: passed.
 - `cargo test --manifest-path src-tauri/Cargo.toml`: 1 test passed (`app_info_reports_product_name_and_version`).
 - Playwright e2e was not run locally; CI installs Chromium and runs it.
-- GitHub Actions workflows were committed but not yet observed running on GitHub at the time of this entry.
+- GitHub Actions first hosted run (2026-12-28): Rust, voice, and secret scan jobs passed. The web job failed because `pnpm/action-setup` had both a `version` input and the `packageManager` field; the input was removed and actions were bumped to current majors in the same day.
 
 **Follow-ups:** See [SESSION-HANDOVER.md](../SESSION-HANDOVER.md). Backlog issues #1 to #14 are open with milestones v0.1 through v1.0.
 
