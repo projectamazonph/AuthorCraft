@@ -4,7 +4,7 @@ Current state and next steps for whoever picks up the repository, human or AI. U
 
 ## Last updated
 
-2026-12-28, after the e2e smoke fix and CI hardening.
+2026-12-28, after the dependency update triage and a green hosted CI run on main.
 
 ## Current state
 
@@ -20,6 +20,8 @@ Current state and next steps for whoever picks up the repository, human or AI. U
 - `pnpm test`: 63 tests across 8 files pass.
 - `pnpm check`: passes.
 - Playwright smoke test passes locally (`CI=true pnpm exec playwright test`, 1 test) and runs in the CI web job.
+- Hosted CI run `52386753709` on main passed in the web, rust, and voice jobs. The gitleaks scan passed on the same commit.
+- Dependencies are current after the Dependabot triage: eslint-plugin-jsdoc 65.10.1, globals 17.15.1, @fontsource/jetbrains-mono 6.0.0, @fontsource/space-grotesk 6.0.0, eslint-plugin-react-refresh 0.5.8. No pull requests are open.
 - Rust checks: see [docs/BUILD_LOG.md](docs/BUILD_LOG.md) for the latest result of `cargo test`.
 
 ## Open items for the next session

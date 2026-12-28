@@ -2,6 +2,14 @@
 
 Append-only record of working sessions. Newest entry at the top.
 
+## 2026-12-28: CI fixes and dependency triage
+
+- Fixed the CI web job: pnpm setup now reads `packageManager`, and the Playwright server and timeouts are bounded.
+- Scoped the export dialog close locator with `exact: true` after the smoke test failed on an ambiguous match.
+- Triaged five Dependabot pull requests: merged globals 17.15.1, @fontsource/jetbrains-mono 6.0.0, and eslint-plugin-jsdoc 65.10.1; applied eslint-plugin-react-refresh 0.5.8 and @fontsource/space-grotesk 6.0.0 on main and closed their pull requests.
+- Verified: `pnpm check` passes, 63 tests across 8 files pass, hosted CI run `52386753709` on main passed in the web, rust, and voice jobs, and the gitleaks scan passed. No open pull requests remain.
+- Open items: delete and reorder actions, then v0.2 assistant wiring and secure key storage.
+
 ## 2026-12-28: Bootstrap and v0.1 writing workspace
 
 - Created the public repository `projectamazonph/AuthorCraft`.
